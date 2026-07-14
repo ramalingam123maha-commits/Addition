@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack – Your Personal Fitness Tracker</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">💪</span>
+        <span>FitTrack</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#log-workout">Log Workout</a></li>
+        <li><a href="#progress">Progress</a></li>
+        <li><a href="#goals">Goals</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-badge">🏆 Your Fitness Journey Starts Here</span>
+      <h1>Track. Train. <span class="gradient-text">Transform.</span></h1>
+      <p>Log workouts, monitor your progress, set goals, and build habits that last. FitTrack keeps everything in one place.</p>
+      <div class="hero-actions">
+        <a href="#log-workout" class="btn btn-primary">Start Tracking</a>
+        <a href="#progress" class="btn btn-outline">View Progress</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stats-preview">
+        <div class="stat-card-mini">
+          <span class="stat-icon">🔥</span>
+          <div>
+            <div class="stat-val" id="heroCalories">0</div>
+            <div class="stat-lbl">Calories Burned</div>
+          </div>
+        </div>
+        <div class="stat-card-mini">
+          <span class="stat-icon">🏋️</span>
+          <div>
+            <div class="stat-val" id="heroWorkouts">0</div>
+            <div class="stat-lbl">Workouts Logged</div>
+          </div>
+        </div>
+        <div class="stat-card-mini">
+          <span class="stat-icon">⏱️</span>
+          <div>
+            <div class="stat-val" id="heroMinutes">0</div>
+            <div class="stat-lbl">Active Minutes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section class="section" id="dashboard">
+    <div class="container">
+      <div class="section-header">
+        <h2>Dashboard</h2>
+        <p>Your weekly fitness overview at a glance.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon-lg">🔥</div>
+          <div class="stat-info">
+            <h3 id="totalCalories">0</h3>
+            <p>Total Calories Burned</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-lg">🏋️</div>
+          <div class="stat-info">
+            <h3 id="totalWorkouts">0</h3>
+            <p>Workouts This Week</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-lg">⏱️</div>
+          <div class="stat-info">
+            <h3 id="totalMinutes">0</h3>
+            <p>Total Minutes</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-lg">📅</div>
+          <div class="stat-info">
+            <h3 id="currentStreak">0</h3>
+            <p>Day Streak 🔥</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Chart -->
+      <div class="chart-wrapper">
+        <h3>Weekly Activity</h3>
+        <div class="bar-chart" id="barChart"></div>
+        <div class="bar-labels" id="barLabels"></div>
+      </div>
+
+      <!-- Recent Workouts -->
+      <div class="recent-workouts">
+        <h3>Recent Workouts</h3>
+        <div class="workout-list" id="recentList">
+          <p class="empty-msg">No workouts yet. Log your first session below! 👇</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOG WORKOUT ===== -->
+  <section class="section section-alt" id="log-workout">
+    <div class="container">
+      <div class="section-header">
+        <h2>Log a Workout</h2>
+        <p>Record your session to keep your stats up to date.</p>
+      </div>
+
+      <div class="form-card">
+        <form id="workoutForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="workoutType">Workout Type</label>
+              <select id="workoutType" required>
+                <option value="">-- Select Type --</option>
+                <option value="Running">🏃 Running</option>
+                <option value="Cycling">🚴 Cycling</option>
+                <option value="Strength Training">🏋️ Strength Training</option>
+                <option value="Swimming">🏊 Swimming</option>
+                <option value="Yoga">🧘 Yoga</option>
+                <option value="HIIT">⚡ HIIT</option>
+                <option value="Walking">🚶 Walking</option>
+                <option value="Sports">🏅 Sports</option>
+                <option value="Other">💪 Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="workoutDate">Date</label>
+              <input type="date" id="workoutDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="duration">Duration (minutes)</label>
+              <input type="number" id="duration" placeholder="e.g. 45" min="1" max="600" required />
+            </div>
+
+            <div class="form-group">
+              <label for="calories">Calories Burned</label>
+              <input type="number" id="calories" placeholder="e.g. 320" min="1" max="5000" required />
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="intensity">Intensity</label>
+              <div class="intensity-options">
+                <label class="intensity-label"><input type="radio" name="intensity" value="Low" /> 🟢 Low</label>
+                <label class="intensity-label"><input type="radio" name="intensity" value="Medium" checked /> 🟡 Medium</label>
+                <label class="intensity-label"><input type="radio" name="intensity" value="High" /> 🔴 High</label>
+              </div>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" rows="3" placeholder="How did it feel? Any personal bests?"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Log Workout</button>
+            <button type="reset" class="btn btn-ghost" id="resetBtn">Clear</button>
+          </div>
+        </form>
+        <div class="form-success" id="formSuccess">✅ Workout logged successfully!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROGRESS ===== -->
+  <section class="section" id="progress">
+    <div class="container">
+      <div class="section-header">
+        <h2>Progress</h2>
+        <p>See how far you've come.</p>
+      </div>
+
+      <div class="progress-grid">
+        <div class="progress-card">
+          <h4>Calories Goal</h4>
+          <p class="progress-subtitle">Weekly target: <strong>3,500 kcal</strong></p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="calProgress" style="width:0%"></div>
+          </div>
+          <span class="progress-pct" id="calPct">0%</span>
+        </div>
+        <div class="progress-card">
+          <h4>Workout Goal</h4>
+          <p class="progress-subtitle">Weekly target: <strong>5 sessions</strong></p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill accent2" id="wkProgress" style="width:0%"></div>
+          </div>
+          <span class="progress-pct" id="wkPct">0%</span>
+        </div>
+        <div class="progress-card">
+          <h4>Active Minutes Goal</h4>
+          <p class="progress-subtitle">Weekly target: <strong>150 min</strong></p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill accent3" id="minProgress" style="width:0%"></div>
+          </div>
+          <span class="progress-pct" id="minPct">0%</span>
+        </div>
+      </div>
+
+      <!-- Workout History Table -->
+      <div class="history-wrapper">
+        <div class="history-header">
+          <h3>Workout History</h3>
+          <button class="btn btn-ghost btn-sm" id="clearHistoryBtn">🗑️ Clear All</button>
+        </div>
+        <div class="table-wrap">
+          <table class="history-table" id="historyTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Duration</th>
+                <th>Calories</th>
+                <th>Intensity</th>
+                <th>Notes</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="7" class="empty-msg">No workouts recorded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GOALS ===== -->
+  <section class="section section-alt" id="goals">
+    <div class="container">
+      <div class="section-header">
+        <h2>Goals</h2>
+        <p>Set weekly targets to keep yourself accountable.</p>
+      </div>
+
+      <div class="goals-grid">
+        <div class="goal-card">
+          <div class="goal-icon">🔥</div>
+          <h4>Calories Target</h4>
+          <input type="number" class="goal-input" id="goalCalories" value="3500" min="100" max="20000" />
+          <span class="goal-unit">kcal / week</span>
+        </div>
+        <div class="goal-card">
+          <div class="goal-icon">🏋️</div>
+          <h4>Workout Sessions</h4>
+          <input type="number" class="goal-input" id="goalWorkouts" value="5" min="1" max="21" />
+          <span class="goal-unit">sessions / week</span>
+        </div>
+        <div class="goal-card">
+          <div class="goal-icon">⏱️</div>
+          <h4>Active Minutes</h4>
+          <input type="number" class="goal-input" id="goalMinutes" value="150" min="10" max="1440" />
+          <span class="goal-unit">minutes / week</span>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="btn btn-primary" id="saveGoalsBtn">Save Goals</button>
+        <div class="form-success" id="goalSuccess">✅ Goals saved!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">💪</span>
+          <strong>FitTrack</strong>
+          <p>Your personal fitness companion. All data stored locally in your browser.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#dashboard">Dashboard</a>
+          <a href="#log-workout">Log Workout</a>
+          <a href="#progress">Progress</a>
+          <a href="#goals">Goals</a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2024 FitTrack. Built with ❤️ for fitness enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
